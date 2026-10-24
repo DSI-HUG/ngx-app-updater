@@ -80,7 +80,7 @@ export default (options: NgAddOptions): Rule =>
                 .addAngularJsonAsset('src/manifest.webmanifest')
                 .rule(({ project }: ChainableApplicationContext) => {
                     const buildPath = ['projects', project.name, 'architect', 'build'];
-                    const builder = (new JSONFile(tree, 'angular.json').get(buildPath) as Record<string, string>)['builder'] as Builders;
+                    const builder = (new JSONFile(tree, 'angular.json').get(buildPath) as Record<string, string>)['builder'] as unknown as Builders;
                     if (builder === Builders.Application) {
                         return modifyJsonFile('angular.json', [...buildPath, 'configurations', 'production', 'serviceWorker'], 'ngsw-config.json');
                     } else {
